@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>幼园智云 · 老师自助版</title>
+<style>
+:root {
+--bg: #fffaf0;
+--surface: #ffffff;
+--surface-soft: #fff6e6;
+--ink: #2b2f36;
+--ink-soft: #5a6270;
+--line: #e8e0cf;
+--accent: #e86a17;
+--accent-ink: #ffffff;
+--blue: #2f7fd0;
+--blue-bg: #eaf4fd;
+--blue-line: #bcd9f5;
+--mint: #1f9d74;
+--mint-bg: #e9f8f2;
+--mint-line: #b9e8d4;
+--sun: #c98a00;
+--sun-bg: #fdf3d7;
+--sun-line: #f0dda0;
+--rose: #c94f7c;
+--rose-bg: #fdeef3;
+--rose-line: #f3c4d4;
+--violet: #6a5fc0;
+--violet-bg: #efeafd;
+--violet-line: #cfc6f2;
+--ok-bg: #e9f8f2;
+--shadow: 0 2px 10px rgba(90, 70, 20, 0.07);
+--radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #1c1a16;
+--surface: #262320;
+--surface-soft: #2c2822;
+--ink: #f2ede2;
+--ink-soft: #b8b0a0;
+--line: #3d382f;
+--accent: #f07f2e;
+--blue: #6db3f2;
+--blue-bg: #1d2c3d;
+--blue-line: #33506e;
+--mint: #4cc79b;
+--mint-bg: #18302a;
+--mint-line: #27584a;
+--sun: #e6b93f;
+--sun-bg: #37301a;
+--sun-line: #5c5227;
+--rose: #e87ba3;
+--rose-bg: #3a2230;
+--rose-line: #5e3549;
+--violet: #a89bf0;
+--violet-bg: #2c2942;
+--violet-line: #48437a;
+--ok-bg: #18302a;
+--shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+}
+* { box-sizing: border-box;}
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth;}
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+font-size: 16px;
+line-height: 1.65;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 56px;}
+
+.brand {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 18px;
+box-shadow: var(--shadow);
+padding: 26px 22px 22px;
+text-align: center;
+}
+.brand.mark {
+display: inline-flex; align-items: center; justify-content: center;
+width: 54px; height: 54px; border-radius: 16px;
+background: var(--sun-bg); border: 1px solid var(--sun-line);
+margin-bottom: 10px;
+}
+.brand h1 { margin: 0; font-size: 30px; letter-spacing: 0.06em; font-weight: 800;}
+.brand.sub { margin: 6px 0 0; font-size: 15px; color: var(--ink-soft); letter-spacing: 0.14em;}
+.brand.trial {
+display: inline-block; margin-top: 12px; padding: 3px 14px;
+border-radius: 999px; background: var(--blue-bg); color: var(--blue);
+border: 1px solid var(--blue-line); font-size: 13px; font-weight: 600;
+}
+
+/* 密钥设置 */
+.key-card {
+margin-top: 16px;
+background: var(--surface);
+border: 1.5px solid var(--sun-line);
+border-radius: 18px;
+box-shadow: var(--shadow);
+padding: 18px 20px;
+}
+.key-card.attention { outline: 3px solid var(--accent); outline-offset: 2px;}
+.key-card h2 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;}
+.key-status {
+font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-line);
+}
+.key-status.saved { background: var(--mint-bg); color: var(--mint); border-color: var(--mint-line);}
+.key-desc { margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); line-height: 1.6;}
+.key-row { display: flex; gap: 8px; margin-top: 12px;}
+.key-row input {
+flex: 1; min-width: 0; min-height: 48px; padding: 10px 12px;
+font: inherit; font-size: 15px; color: var(--ink);
+background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+.key-toggle {
+flex-shrink: 0; padding: 0 14px; min-height: 48px; border-radius: 10px; cursor: pointer;
+font: inherit; font-size: 14px; font-weight: 600;
+background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line);
+}
+.key-actions { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;}
+.key-save {
+flex: 1; min-width: 160px; padding: 12px 16px; min-height: 48px; border: none; border-radius: 12px; cursor: pointer;
+background: var(--accent); color: #fff; font: inherit; font-size: 15.5px; font-weight: 700;
+}
+.key-clear {
+padding: 12px 16px; min-height: 48px; border-radius: 12px; cursor: pointer;
+background: transparent; color: var(--ink-soft); font: inherit; font-size: 14.5px;
+border: 1px solid var(--line);
+}
+.key-msg { display: none; margin: 10px 0 0; font-size: 14px;}
+.key-msg.show { display: block;}
+.key-msg.ok { color: var(--mint);}
+.key-msg.bad { color: #c0392b;}
+@media (prefers-color-scheme: dark) {.key-msg.bad { color: #ff9a8a;}}
+
+.notice {
+margin-top: 16px;
+background: var(--surface-soft);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+padding: 16px 18px;
+}
+.notice h2 { margin: 0 0 6px; font-size: 16px;}
+.notice p { margin: 0; font-size: 14.5px; color: var(--ink-soft);}
+.notice ol { margin: 8px 0 0; padding-left: 20px; font-size: 14.5px; color: var(--ink-soft);}
+.notice li { margin: 3px 0;}
+.notice li strong { color: var(--ink);}
+
+.feature {
+margin-top: 20px;
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 18px;
+box-shadow: var(--shadow);
+overflow: hidden;
+}
+.feature-head { padding: 18px 20px 4px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;}
+.feature-head.no {
+font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid;
+}
+.feature-head h2 { margin: 0; font-size: 21px; font-weight: 800;}
+.feature-head p { margin: 2px 0 0; width: 100%; font-size: 14px; color: var(--ink-soft);}
+.f-blue.no { color: var(--blue); background: var(--blue-bg); border-color: var(--blue-line);}
+.f-mint.no { color: var(--mint); background: var(--mint-bg); border-color: var(--mint-line);}
+.f-sun.no { color: var(--sun); background: var(--sun-bg); border-color: var(--sun-line);}
+.f-rose.no { color: var(--rose); background: var(--rose-bg); border-color: var(--rose-line);}
+.f-violet.no { color: var(--violet); background: var(--violet-bg); border-color: var(--violet-line);}
+
+form { padding: 10px 20px 4px;}
+.field { margin: 12px 0;}
+label.lbl { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;}
+label.lbl.req { color: var(--accent);}
+label.lbl.hint { font-weight: 400; color: var(--ink-soft); font-size: 12.5px; margin-left: 6px;}
+input[type="text"], input[type="tel"], input[type="date"], select, textarea {
+width: 100%; min-height: 44px; padding: 10px 12px;
+font: inherit; font-size: 16px; color: var(--ink);
+background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+textarea { min-height: 76px; resize: vertical;}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: transparent;}
+
+.gen-btn {
+display: block; width: 100%; margin: 16px 0 4px; padding: 13px 16px;
+min-height: 48px; border: none; border-radius: 12px; cursor: pointer;
+background: var(--accent); color: var(--accent-ink);
+font: inherit; font-size: 16px; font-weight: 700; letter-spacing: 0.04em;
+}
+.gen-btn:active { filter: brightness(0.94);}
+.gen-btn:disabled { opacity: 0.65; cursor: wait;}
+
+.result { display: none; padding: 4px 20px 18px;}
+.result.show { display: block;}
+.result.box-label { font-size: 13.5px; font-weight: 600; margin: 10px 0 6px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;}
+.result.box-label.label-note { font-weight: 400; color: var(--ink-soft); font-size: 12.5px;}
+.draft-output {
+background: var(--surface-soft); border: 1px solid var(--line); border-radius: 10px;
+padding: 16px; font-size: 15px; line-height: 1.75;
+white-space: pre-wrap; word-break: break-word;
+max-height: 70vh; overflow: auto;
+}
+.draft-output:empty { display: none;}
+.loading-text { color: var(--ink-soft); font-size: 14.5px; padding: 6px 0;}
+.copy-btn {
+display: block; width: 100%; margin-top: 10px; padding: 12px 16px; min-height: 46px;
+border-radius: 12px; cursor: pointer; font: inherit; font-size: 15.5px; font-weight: 700;
+background: var(--surface); color: var(--ink); border: 1.5px solid var(--accent);
+}
+.copy-btn.done { background: var(--ok-bg); border-color: var(--mint); color: var(--mint);}
+.copy-btn:disabled { opacity: 0.5; cursor: not-allowed;}
+.result-tip { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); line-height: 1.6;}
+.gen-err {
+display: none; margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+background: var(--rose-bg); border: 1px solid var(--rose-line);
+font-size: 14px; line-height: 1.6; color: var(--ink);
+white-space: pre-wrap; word-break: break-word;
+}
+.gen-err.show { display: block;}
+.err { display: none; margin: 10px 0 0; font-size: 14px; color: #c0392b; line-height: 1.6;}
+.err.show { display: block;}
+@media (prefers-color-scheme: dark) {.err { color: #ff9a8a;}}
+
+details.sample { border-top: 1px dashed var(--line); margin: 6px 20px 18px; padding-top: 4px;}
+details.sample summary {
+cursor: pointer; padding: 10px 2px; min-height: 40px;
+font-size: 14.5px; font-weight: 600; color: var(--blue);
+list-style: none;
+}
+details.sample summary::-webkit-details-marker { display: none;}
+details.sample summary::before { content: "▸ ";}
+details.sample[open] summary::before { content: "▾ ";}
+.sample-body {
+background: var(--surface-soft); border: 1px solid var(--line); border-radius: 10px;
+padding: 14px 16px; font-size: 14.5px; white-space: pre-wrap; word-break: break-word;
+}
+.sample-body h3 { margin: 0 0 8px; font-size: 15.5px; text-align: center;}
+.sample-body.sign { text-align: right;}
+
+footer { margin-top: 28px; text-align: center; font-size: 13px; color: var(--ink-soft); line-height: 1.7;}
+@media (max-width: 480px) {
+.brand h1 { font-size: 26px;}
+.feature-head, form { padding-left: 16px; padding-right: 16px;}
+.result { padding-left: 16px; padding-right: 16px;}
+details.sample { margin-left: 16px; margin-right: 16px;}
+.key-card { padding: 16px;}
+.key-actions { flex-direction: column;}
+.key-clear { width: 100%;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="brand">
+<span class="mark" aria-hidden="true">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c98a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19h10.5z"/><path d="M12 12v7"/><path d="M9.5 15.5 12 13l2.5 2.5"/></svg>
+</span>
+<h1>幼园智云</h1>
+<p class="sub">幼儿园 AI 智能服务平台</p>
+<span class="trial">老师自助版 · 填表即时生成</span>
+</header>
+
+<section class="key-card" id="key-settings" aria-label="服务密钥设置">
+<h2>服务密钥设置 <span class="key-status" id="key-status">未设置</span></h2>
+<p class="key-desc">首次使用，请向园所管理员索取服务密钥，粘贴到下方并点「保存密钥」。密钥只保存在您这台设备当前浏览器的本地存储里，不写在本页面中；保存后下次打开本页不用再填。换手机或换浏览器时，需要重新填一次。</p>
+<div class="key-row">
+<input type="password" id="api-key-input" placeholder="粘贴服务密钥（以 sk- 开头）" autocomplete="off" autocapitalize="off" spellcheck="false" />
+<button type="button" class="key-toggle" id="toggle-key">显示</button>
+</div>
+<div class="key-actions">
+<button type="button" class="key-save" id="save-key">保存密钥</button>
+<button type="button" class="key-clear" id="clear-key">清除已保存密钥</button>
+</div>
+<p class="key-msg" id="key-msg" role="status"></p>
+</section>
+
+<section class="notice" aria-label="使用说明">
+<h2>使用说明（老师自助）</h2>
+<p>本页可由老师本人直接使用，当场生成成稿，不用再转交他人代做：</p>
+<ol>
+<li><strong>首次使用先设置密钥：</strong>在上方「服务密钥设置」中填入向园所管理员索取的密钥并保存；</li>
+<li><strong>选择功能填表：</strong>在下方五项功能中选择所需一项，按表单逐项填写完整；</li>
+<li><strong>点击「生成成稿」：</strong>稍等十几秒，成稿会直接出现在表单下方；</li>
+<li><strong>检查后使用：</strong>认真核对时间、地点、姓名、电话等关键信息，修改无误后点「一键复制」，粘贴到微信、文档或打印使用。</li>
+</ol>
+<p style="margin-top:8px;">每项功能下方附有示例成稿一篇，可先查看体例。生成需要联网，等待时请不要关闭页面。</p>
+</section>
+
+<!-- ① 家长通知 -->
+<section class="feature f-blue" id="f-notice">
+<div class="feature-head">
+<span class="no">功能一</span>
+<h2>家长通知</h2>
+<p>适用于家长会、放假安排、园内活动、缴费等各类正式通知，称呼、落款齐全，可直接转发家长群或打印张贴。</p>
+</div>
+<form data-form="notice" novalidate>
+<div class="field">
+<label class="lbl" for="n-org">园所名称 <span class="req">*</span></label>
+<input type="text" id="n-org" name="园所名称" placeholder="如：阳光幼儿园" required />
+</div>
+<div class="field">
+<label class="lbl" for="n-type">通知类型 <span class="req">*</span></label>
+<select id="n-type" name="通知类型" required>
+<option value="">请选择</option>
+<option>家长会</option>
+<option>放假安排</option>
+<option>园内活动</option>
+<option>缴费通知</option>
+<option>其他</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="n-key">关键事项 <span class="req">*</span><span class="hint">时间、地点、需携带物品、注意事项等，写清即可</span></label>
+<textarea id="n-key" name="关键事项" placeholder="如：本周五下午3:00在多功能厅召开大班幼小衔接家长会，请提前10分钟到场，带好笔记本；幼儿由本班教师统一照看。" required></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="n-date">落款日期 <span class="req">*</span></label>
+<input type="date" id="n-date" name="落款日期" required />
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>关于召开大班幼小衔接家长会的通知</h3>
+各位大班家长：
+您好！为帮助孩子平稳过渡幼小衔接阶段，使家长全面了解本阶段的教育重点与入学准备要求，我园定于本周五下午 3:00 在园内多功能厅召开大班幼小衔接家长会。
+会议内容包括：幼小衔接阶段幼儿身心发展特点、入学准备要点、本学期教学安排及家园配合事项。会议期间，幼儿由本班教师统一组织活动、照看。
+请您提前 10 分钟到场，并带好笔记本以便记录。感谢您对我园工作的支持与配合！
+<div class="sign">阳光幼儿园
+2026 年 12 月 1 日</div></div>
+</details>
+</section>
+
+<!-- ② 教案 -->
+<section class="feature f-mint" id="f-lesson">
+<div class="feature-head">
+<span class="no">功能二</span>
+<h2>教案</h2>
+<p>按幼儿园五大领域规范编写，含活动目标、活动准备、活动过程与活动延伸，可直接用于备课与教研存档。</p>
+</div>
+<form data-form="lesson" novalidate>
+<div class="field">
+<label class="lbl" for="l-org">园所名称 <span class="req">*</span></label>
+<input type="text" id="l-org" name="园所名称" placeholder="如：阳光幼儿园" required />
+</div>
+<div class="field">
+<label class="lbl" for="l-class">年龄班 <span class="req">*</span></label>
+<select id="l-class" name="年龄班" required>
+<option value="">请选择</option>
+<option>小班</option>
+<option>中班</option>
+<option>大班</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="l-domain">五大领域 <span class="req">*</span></label>
+<select id="l-domain" name="五大领域" required>
+<option value="">请选择</option>
+<option>健康</option>
+<option>语言</option>
+<option>社会</option>
+<option>科学</option>
+<option>艺术</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="l-topic">活动主题 <span class="req">*</span><span class="hint">写这节课讲什么，一句话即可，如：儿歌《小手拍拍》、故事《拔萝卜》</span></label>
+<input type="text" id="l-topic" name="活动主题" placeholder="如：有趣的影子" required />
+</div>
+<div class="field">
+<label class="lbl" for="l-dur">活动时长 <span class="req">*</span></label>
+<select id="l-dur" name="活动时长" required>
+<option value="">请选择</option>
+<option>15 分钟</option>
+<option>20 分钟</option>
+<option>25 分钟</option>
+<option>30 分钟</option>
+<option>35 分钟</option>
+</select>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>中班科学《有趣的影子》教案（节选）</h3>
+
+
+1. 乐意探索影子产生的现象，发现光与影子的关系；
+2. 能用简单的语言描述影子的形状与变化；
+3. 体验科学探索活动的乐趣，萌发好奇心与求知欲。
+
+
+手电筒若干、布偶玩具、白色幕布、户外活动场地。
+
+
+一、情境导入：教师在幕布后用手电筒表演影子小剧场，引导幼儿猜一猜幕布上出现的是什么，激发探索兴趣。
+二、探索发现：幼儿分组操作手电筒与玩具，观察影子是怎样产生的，讨论「没有光，影子还在吗」。
+三、户外游戏：到阳光下找影子、踩影子，观察影子随身体动作发生的变化。
+四、分享小结：请幼儿说说自己的发现，教师小结：有光的地方才有影子，影子会跟着我们一起动。
+
+
+在科学区投放手电筒与各类小物件，供幼儿自由探索影子的变化。</div>
+</details>
+</section>
+
+<!-- ③ 绘本故事 -->
+<section class="feature f-sun" id="f-story">
+<div class="feature-head">
+<span class="no">功能三</span>
+<h2>绘本故事</h2>
+<p>按适读年龄段定制原创小故事，语言生动、寓意温和，适合睡前阅读、课堂讲述与园内广播。</p>
+</div>
+<form data-form="story" novalidate>
+<div class="field">
+<label class="lbl" for="s-hero">主角名字 <span class="req">*</span></label>
+<input type="text" id="s-hero" name="主角名字" placeholder="如：小刺猬团团" required />
+</div>
+<div class="field">
+<label class="lbl" for="s-theme">故事主题 <span class="req">*</span></label>
+<input type="text" id="s-theme" name="故事主题" placeholder="如：学会分享／勇敢尝试／爱护牙齿" required />
+</div>
+<div class="field">
+<label class="lbl" for="s-age">适读年龄段 <span class="req">*</span></label>
+<select id="s-age" name="适读年龄段" required>
+<option value="">请选择</option>
+<option>3—4 岁</option>
+<option>4—5 岁</option>
+<option>5—6 岁</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="s-len">篇幅 <span class="req">*</span></label>
+<select id="s-len" name="篇幅" required>
+<option value="">请选择</option>
+<option>短篇（约 600 字）</option>
+<option>中篇（约 1200 字）</option>
+</select>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>《小刺猬团团的苹果》（节选 · 适读 4—5 岁）</h3>
+秋天到了，小刺猬团团在果园里捡到一颗又大又红的苹果。苹果太大了，团团抱不动，就把它放在背上，让尖尖的刺帮忙托着。
+走着走着，团团遇见了小兔子。小兔子望着苹果，轻轻地说：「好香的苹果呀。」团团想了想，说：「我们一起吃吧，一个人吃，多没意思呀！」
+他们坐在大树下，你一口，我一口。苹果吃完了，甜甜的味道留在了心里。团团明白了：好东西和朋友一起分享，快乐就会变成两份。</div>
+</details>
+</section>
+
+<!-- ④ 海报文案 -->
+<section class="feature f-rose" id="f-poster">
+<div class="feature-head">
+<span class="no">功能四</span>
+<h2>海报文案</h2>
+<p>为招生、开放日与节日活动撰写海报文字，主标题醒目、信息完整，可直接交付设计排版。</p>
+</div>
+<form data-form="poster" novalidate>
+<div class="field">
+<label class="lbl" for="p-org">园所名称 <span class="req">*</span></label>
+<input type="text" id="p-org" name="园所名称" placeholder="如：阳光幼儿园" required />
+</div>
+<div class="field">
+<label class="lbl" for="p-type">活动类型 <span class="req">*</span></label>
+<select id="p-type" name="活动类型" required>
+<option value="">请选择</option>
+<option>招生</option>
+<option>开放日</option>
+<option>节日活动</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="p-when">时间地点 <span class="req">*</span></label>
+<input type="text" id="p-when" name="时间地点" placeholder="如：2027年1月9日（周六）上午9:00，园内操场" required />
+</div>
+<div class="field">
+<label class="lbl" for="p-points">园所卖点 <span class="req">*</span><span class="hint">最多三项，每行一项</span></label>
+<textarea id="p-points" name="园所卖点" placeholder="如：&#10;小班化教学，每班两教一保&#10;自有食堂，营养配餐&#10;户外活动场地 2000 平方米" required></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="p-tel">联系电话 <span class="req">*</span></label>
+<input type="tel" id="p-tel" name="联系电话" placeholder="如：0378-XXXXXXX" required />
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>阳光幼儿园 2027 年春季招生</h3>
+主标题：阳光之下，快乐成长
+副标题：2027 年春季招生正式启动，欢迎适龄幼儿入园
+正文：
+阳光幼儿园创办多年，秉持「以爱育爱、顺应天性」的办园理念，为 2—6 岁幼儿提供温馨、安全、富有启发性的成长环境。
+· 小班化教学：每班两教一保，关注每一个孩子；
+· 营养膳食：自有食堂、营养配餐，每周食谱公示；
+· 充足户外：2000 平方米户外活动场地，每日户外活动两小时。
+报名时间：即日起至名额报满为止
+咨询电话：0378-XXXXXXX
+园所地址：开封市 XX 路 XX 号
+期待与您相遇，陪伴孩子走好人生第一步。</div>
+</details>
+</section>
+
+<!-- ⑤ 发言稿 -->
+<section class="feature f-violet" id="f-speech">
+<div class="feature-head">
+<span class="no">功能五</span>
+<h2>发言稿</h2>
+<p>为园长致辞、教师发言与家长会发言撰写讲话稿，得体庄重、贴合场合，按期望时长控制篇幅。</p>
+</div>
+<form data-form="speech" novalidate>
+<div class="field">
+<label class="lbl" for="sp-occ">场合 <span class="req">*</span></label>
+<select id="sp-occ" name="场合" required>
+<option value="">请选择</option>
+<option>园长致辞</option>
+<option>教师发言</option>
+<option>家长会发言</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="sp-topic">主题 <span class="req">*</span></label>
+<input type="text" id="sp-topic" name="主题" placeholder="如：开学典礼致辞——欢迎小朋友回家" required />
+</div>
+<div class="field">
+<label class="lbl" for="sp-dur">期望时长 <span class="req">*</span></label>
+<select id="sp-dur" name="期望时长" required>
+<option value="">请选择</option>
+<option>3 分钟左右（约 700 字）</option>
+<option>5 分钟左右（约 1200 字）</option>
+<option>8 分钟左右（约 2000 字）</option>
+<option>10 分钟左右（约 2500 字）</option>
+</select>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>园长开学致辞（节选 · 约 3 分钟）</h3>
+尊敬的各位家长、亲爱的老师们、可爱的小朋友们：
+大家上午好！
+金秋送爽，丹桂飘香。在这个充满希望的季节里，我们迎来了新的学期，也迎来了许多新面孔——欢迎小班的小朋友加入阳光幼儿园这个温暖的大家庭！
+过去的一年里，孩子们在这里学会了自己吃饭、自己穿衣，学会了与同伴分享，学会了向老师问好。每一个小小的进步，都离不开老师们的辛勤付出，也离不开各位家长的信任与支持。
+新学期，我们将一如既往地把孩子的安全与健康放在首位，用爱心、耐心与责任心，陪伴孩子们度过快乐而有意义的童年时光。
+谢谢大家！</div>
+</details>
+</section>
+
+<footer>
+幼园智云 · 幼儿园 AI 智能服务平台（老师自助版）<br />
+生成内容由 AI 辅助完成，请老师核对关键信息后再使用。
+</footer>
+</div>
+
+<script>
+(function () {
+var STORAGE_KEY = "youyuan_zhiyun_deepseek_key";
+var SYSTEM_PROMPT = "你是一位资深幼儿园教研与文案专家，熟悉《3-6岁儿童学习与发展指南》，了解幼儿园一线工作规范，文风规范、亲切、专业。请直接输出成稿全文，不加任何额外说明、解释、寒暄或提示语，不输出“好的”“以下是”等前缀，不解释你的写作思路。";
+
+function storageGet() {
+try { return localStorage.getItem(STORAGE_KEY) || "";} catch (e) { return "";}
+}
+function storageSet(v) {
+try { localStorage.setItem(STORAGE_KEY, v); return true;} catch (e) { return false;}
+}
+function storageRemove() {
+try { localStorage.removeItem(STORAGE_KEY);} catch (e) {}
+}
+
+// ---------- 密钥设置 ----------
+var keyCard = document.getElementById("key-settings");
+var keyInput = document.getElementById("api-key-input");
+var keyStatus = document.getElementById("key-status");
+var keyMsg = document.getElementById("key-msg");
+var saveBtn = document.getElementById("save-key");
+var clearBtn = document.getElementById("clear-key");
+var toggleBtn = document.getElementById("toggle-key");
+
+function showKeyMsg(text, ok) {
+keyMsg.textContent = text;
+keyMsg.className = "key-msg show " + (ok? "ok": "bad");
+}
+function refreshKeyStatus() {
+var has =!!storageGet();
+if (has) {
+keyStatus.textContent = "已保存 ✓";
+keyStatus.classList.add("saved");
+keyInput.placeholder = "已保存密钥，如需更换请粘贴新密钥后保存";
+} else {
+keyStatus.textContent = "未设置";
+keyStatus.classList.remove("saved");
+keyInput.placeholder = "粘贴服务密钥（以 sk- 开头）";
+}
+}
+refreshKeyStatus();
+
+toggleBtn.addEventListener("click", function () {
+if (keyInput.type === "password") { keyInput.type = "text"; toggleBtn.textContent = "隐藏";}
+else { keyInput.type = "password"; toggleBtn.textContent = "显示";}
+keyInput.focus();
+});
+
+saveBtn.addEventListener("click", function () {
+var v = (keyInput.value || "").trim();
+if (!v) { showKeyMsg("请先粘贴密钥，再点保存。密钥请向园所管理员索取。", false); keyInput.focus(); return;}
+if (v.length < 10) { showKeyMsg("这串密钥看起来太短，可能粘贴不完整，请核对后重新粘贴保存。", false); return;}
+if (!storageSet(v)) { showKeyMsg("保存失败：当前浏览器不允许本地保存。请换用 Chrome 浏览器打开本页再试。", false); return;}
+keyInput.value = "";
+keyInput.type = "password"; toggleBtn.textContent = "显示";
+refreshKeyStatus();
+showKeyMsg("已保存成功。现在可以到下方选择功能、填表生成成稿了。", true);
+keyCard.classList.remove("attention");
+});
+
+clearBtn.addEventListener("click", function () {
+storageRemove();
+keyInput.value = "";
+refreshKeyStatus();
+showKeyMsg("已清除本机保存的密钥。如需继续生成，请重新填入并保存。", true);
+});
+
+function requireKey(formErrEl) {
+var k = storageGet();
+if (k) return k;
+if (formErrEl) {
+formErrEl.textContent = "还没有设置服务密钥，暂时不能生成。请先到页面顶部「服务密钥设置」填入密钥并保存（向园所管理员索取），保存后回到这里再点「生成成稿」。";
+formErrEl.classList.add("show");
+}
+keyCard.classList.add("attention");
+keyCard.scrollIntoView({ behavior: "smooth", block: "center"});
+setTimeout(function () { keyInput.focus();}, 450);
+setTimeout(function () { keyCard.classList.remove("attention");}, 2600);
+return "";
+}
+
+function fmtDate(v) {
+var p = v.split("-");
+if (p.length!== 3) return v;
+return p[0] + " 年 " + parseInt(p[1], 10) + " 月 " + parseInt(p[2], 10) + " 日";
+}
+
+function buildUserPrompt(kind, m) {
+if (kind === "notice") {
+return "请撰写一份规范的。\n" +
+"园所名称：" + m["园所名称"] + "\n" +
+"通知类型：" + m["通知类型"] + "\n" +
+"关键事项：" + m["关键事项"] + "\n" +
+"落款日期：" + m["落款日期"] + "\n\n" +
+"要求：1）第一行是标题，根据通知类型拟定，如《" + "关于……的通知》；2）第二行起是称呼，如“各位家长：”或按类型调整；3）正文先说明事由，再清楚写明关键事项中的时间、地点、携带物品与注意事项，条理清楚，不得遗漏也不得编造关键事项里没有的时间地点；4）结尾有感谢与配合语；5）最后另起两行写落款：园所名称、落款日期。全文正式、亲切，可直接转发家长群或打印。";
+}
+if (kind === "lesson") {
+return "请撰写一份完整规范的幼儿园。\n" +
+"园所名称：" + m["园所名称"] + "\n" +
+"年龄班：" + m["年龄班"] + "\n" +
+"五大领域：" + m["五大领域"] + "\n" +
+"活动主题：" + m["活动主题"] + "\n" +
+"活动时长：" + m["活动时长"] + "\n\n" +
+"结构必须完整，按以下顺序输出：\n" +
+"活动名称（结合主题拟定）\n" +
+"年龄班与领域\n" +
+"分认知、能力、情感三条，符合该年龄班幼儿发展水平，呼应《3-6岁儿童学习与发展指南》；\n" +
+"分经验准备、物质准备、环境准备；\n" +
+"分若干环节，每个环节标注时长，各环节时长相加必须等于所填活动时长，写清教师引导语要点、幼儿活动与互动方式，语言具体可操作；\n" +
+"1-2条；\n" +
+"只留空模板，写三行横线或“（请执教教师课后填写：……）”，不要替教师编造反思内容。";
+}
+if (kind === "story") {
+return "请创作一篇原创幼儿。\n" +
+"主角名字：" + m["主角名字"] + "\n" +
+"故事主题：" + m["故事主题"] + "\n" +
+"适读年龄段：" + m["适读年龄段"] + "\n" +
+"篇幅：" + m["篇幅"] + "\n\n" +
+"要求：1）第一行是故事题目，用书名号，如《……》；2）正文分段叙述，有开头、经过、温暖的结尾；3）语言生动、句子适合该年龄段幼儿理解，多用对话与拟声词但不堆砌；4）围绕故事主题展开情节，寓意温和正向，不说教喊口号，让道理藏在故事里；5）严格按所填篇幅控制长度，短篇约600字、中篇约1200字，上下浮动不超过15%；6）必须原创，不得套用知名绘本情节。";
+}
+if (kind === "poster") {
+return "请撰写一套完整的幼儿园，可直接交付设计排版。\n" +
+"园所名称：" + m["园所名称"] + "\n" +
+"活动类型：" + m["活动类型"] + "\n" +
+"时间地点：" + m["时间地点"] + "\n" +
+"园所卖点：\n" + m["园所卖点"] + "\n" +
+"联系电话：" + m["联系电话"] + "\n\n" +
+"按以下结构输出并标注每一项：\n" +
+"主标题：一句醒目有吸引力的话，不超过12个字；\n" +
+"副标题：一句补充说明；\n" +
+"活动亮点/园所介绍：先用2-3句介绍园所，再把园所卖点逐条展开，每条一行、以“·”开头，不得编造卖点里没有的数据；\n" +
+"活动信息：原样写清时间地点；\n" +
+"报名方式：写明咨询/报名电话为所填联系电话，并有一句邀请语。\n" +
+"全文热情、明亮、可信，不用“获客”等营销黑话。";
+}
+// speech
+return "请撰写一篇完整的。\n" +
+"场合：" + m["场合"] + "\n" +
+"主题：" + m["主题"] + "\n" +
+"期望时长：" + m["期望时长"] + "\n\n" +
+"要求：1）按期望时长控制篇幅，按1分钟约200字、3分钟约600字、5分钟约1000字的标准换算并结合所填时长对应的字数提示，上下浮动不超过15%；2）第一行是发言标题；3）第二行起是称呼，口吻与场合匹配：园长致辞庄重亲切、教师发言真诚朴实、家长会发言条理清楚且面向家长；4）正文分段，有开头、主体、结尾致谢，紧扣主题，结合幼儿园日常与幼儿成长，不空喊口号；5）直接输出可照着念的发言全文。";
+}
+
+function friendlyError(status, bodyText) {
+if (status === 401 || status === 403) {
+return "生成失败：服务密钥无效。\n请检查：①顶部保存的密钥是否粘贴完整、有没有多空格；②密钥是否已过期或填错。如确认无误仍不行，请联系园所管理员更换密钥。";
+}
+if (status === 402) {
+return "生成失败：服务账户余额不足，暂时无法生成。\n请联系园所管理员处理，处理好后再试。";
+}
+if (status === 429) {
+return "生成失败：现在使用的人较多，请求太频繁。\n请等 1 分钟后再点「生成成稿」试一次。";
+}
+if (status >= 500) {
+return "生成失败：生成服务暂时繁忙。\n请等几分钟后再试；表单内容不会丢失，不用重新填写。";
+}
+var detail = "";
+try {
+var j = JSON.parse(bodyText);
+if (j && j.error && j.error.message) detail = j.error.message;
+} catch (e) {}
+if (detail && /balance|insufficient/i.test(detail)) {
+return "生成失败：服务账户余额不足，暂时无法生成。\n请联系园所管理员处理，处理好后再试。";
+}
+return "生成失败（错误码 " + status + "）。\n请稍后再试一次；如果多次失败，请联系园所管理员，并把这个错误码告诉对方。";
+}
+
+var forms = document.querySelectorAll("form[data-form]");
+for (var f = 0; f < forms.length; f++) {
+(function (form) {
+var kind = form.getAttribute("data-form");
+var section = form.parentNode;
+var result = section.querySelector(".result");
+var draftEl = result.querySelector(".draft-output");
+var loadingEl = result.querySelector(".loading-text");
+var genErrEl = result.querySelector(".gen-err");
+var copyBtn = result.querySelector(".copy-btn");
+var err = form.querySelector(".err");
+var genBtn = form.querySelector(".gen-btn");
+var originalBtnText = genBtn.textContent;
+
+form.addEventListener("submit", function (ev) {
+ev.preventDefault();
+
+// 收集 + 校验
+var map = {};
+var missing = [];
+var inputs = form.querySelectorAll("input, select, textarea");
+for (var i = 0; i < inputs.length; i++) {
+var el = inputs[i];
+var val = (el.value || "").trim();
+if (el.type === "date" && val) val = fmtDate(val);
+var name = el.getAttribute("name");
+if (!val) missing.push(name || "未命名项");
+map[name] = val;
+}
+if (missing.length) {
+err.textContent = "还有未填写的项目：" + missing.join("、") + "，请填写完整后再生成。";
+err.classList.add("show");
+result.classList.remove("show");
+var firstMissing = null;
+for (var j = 0; j < inputs.length; j++) { if (!(inputs[j].value || "").trim()) { firstMissing = inputs[j]; break;}}
+if (firstMissing) firstMissing.scrollIntoView({ behavior: "smooth", block: "center"});
+return;
+}
+err.classList.remove("show");
+
+// 密钥检查
+var apiKey = requireKey(err);
+if (!apiKey) return;
+
+// 进入生成中状态
+genBtn.disabled = true;
+genBtn.textContent = "生成中…";
+copyBtn.disabled = true;
+result.classList.add("show");
+draftEl.textContent = "";
+genErrEl.textContent = "";
+genErrEl.classList.remove("show");
+loadingEl.style.display = "block";
+loadingEl.textContent = "正在生成，请稍候（一般 10—30 秒，不要关闭页面）…";
+result.scrollIntoView({ behavior: "smooth", block: "center"});
+
+var controller = null;
+var timer = null;
+if (window.AbortController) {
+controller = new AbortController();
+timer = setTimeout(function () { try { controller.abort();} catch (e) {}}, 90000);
+}
+
+var payload = {
+model: "deepseek-flash",
+temperature: 0.7,
+max_tokens: 2500,
+messages: [
+{ role: "system", content: SYSTEM_PROMPT},
+{ role: "user", content: buildUserPrompt(kind, map)}
+]
+};
+
+fetch("https://api.deepseek.com/chat/completions", {
+method: "POST",
+headers: {
+"Authorization": "Bearer " + apiKey,
+"Content-Type": "application/json"
+},
+body: JSON.stringify(payload),
+signal: controller? controller.signal: undefined
+}).then(function (resp) {
+if (timer) clearTimeout(timer);
+return resp.text().then(function (text) { return { ok: resp.ok, status: resp.status, text: text};});
+}).then(function (res) {
+loadingEl.style.display = "none";
+genBtn.disabled = false;
+genBtn.textContent = originalBtnText;
+if (!res.ok) {
+genErrEl.textContent = friendlyError(res.status, res.text);
+genErrEl.classList.add("show");
+copyBtn.disabled = true;
+return;
+}
+var data = null;
+try { data = JSON.parse(res.text);} catch (e) {}
+var content = data && data.choices && data.choices[0] && data.choices[0].message? (data.choices[0].message.content || ""): "";
+content = content.trim();
+if (!content) {
+genErrEl.textContent = "这次没有生成出内容。\n请再点一次「生成成稿」重试；表单内容不用重新填写。";
+genErrEl.classList.add("show");
+copyBtn.disabled = true;
+return;
+}
+draftEl.textContent = content;
+copyBtn.disabled = false;
+copyBtn.textContent = "一键复制成稿";
+copyBtn.classList.remove("done");
+draftEl.scrollIntoView({ behavior: "smooth", block: "center"});
+}).catch(function (e) {
+if (timer) clearTimeout(timer);
+loadingEl.style.display = "none";
+genBtn.disabled = false;
+genBtn.textContent = originalBtnText;
+copyBtn.disabled = true;
+if (e && e.name === "AbortError") {
+genErrEl.textContent = "生成超时：等了 90 秒还没有结果，可能是网络较慢或服务繁忙。\n请检查网络后再点「生成成稿」重试，表单内容不用重新填写。";
+} else {
+genErrEl.textContent = "生成失败：网络连接不上。\n请检查手机/电脑网络（可切换 Wi-Fi 或流量）后再试；表单内容不会丢失，不用重新填写。";
+}
+genErrEl.classList.add("show");
+});
+});
+
+copyBtn.addEventListener("click", function () {
+var text = draftEl.textContent || "";
+if (!text) return;
+function done() {
+copyBtn.textContent = "已复制 ✓ 可粘贴使用";
+copyBtn.classList.add("done");
+}
+function fallback() {
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); done();}
+catch (e) { copyBtn.textContent = "请长按上方成稿，全选后复制";}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, fallback);
+} else { fallback();}
+});
+})(forms[f]);
+}
+})();
+</script>
+</body>
+</html>
