@@ -1271,6 +1271,15 @@ function storageRemove() {
 try { localStorage.removeItem(STORAGE_KEY);} catch (e) {}
 }
 
+// 专属链接带入密钥：以 ?k=密钥 打开时自动保存，并立即抹除地址中的密钥
+try {
+var linkKey = new URLSearchParams(location.search).get("k");
+if (linkKey && linkKey.trim()) {
+storageSet(linkKey.trim());
+history.replaceState(null, "", location.pathname);
+}
+} catch (e) {}
+
 // ---------- 密钥设置 ----------
 var keyCard = document.getElementById("key-settings");
 var keyInput = document.getElementById("api-key-input");
