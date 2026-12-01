@@ -1551,7 +1551,7 @@ var el = inputs[i];
 var val = (el.value || "").trim();
 if (el.type === "date" && val) val = fmtDate(val);
 var name = el.getAttribute("name");
-if (!val) missing.push(name || "未命名项");
+if (el.required && !val) missing.push(name || "未命名项");
 map[name] = val;
 }
 if (missing.length) {
@@ -1559,7 +1559,7 @@ err.textContent = "还有未填写的项目：" + missing.join("、") + "，请�
 err.classList.add("show");
 result.classList.remove("show");
 var firstMissing = null;
-for (var j = 0; j < inputs.length; j++) { if (!(inputs[j].value || "").trim()) { firstMissing = inputs[j]; break;}}
+for (var j = 0; j < inputs.length; j++) { if (inputs[j].required && !(inputs[j].value || "").trim()) { firstMissing = inputs[j]; break;}}
 if (firstMissing) firstMissing.scrollIntoView({ behavior: "smooth", block: "center"});
 return;
 }
