@@ -253,6 +253,14 @@ details.sample { margin-left: 16px; margin-right: 16px;}
 .key-actions { flex-direction: column;}
 .key-clear { width: 100%;}
 }
+
+.toc { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);}
+.toc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 5px 0;}
+.toc-row + .toc-row { border-top: 1px dashed var(--line);}
+.toc-g { font-size: 13px; font-weight: 700; color: var(--accent); margin-right: 2px;}
+.toc a { font-size: 13.5px; color: var(--blue); text-decoration: none; background: var(--blue-bg); border: 1px solid var(--blue-line); border-radius: 999px; padding: 2px 10px;}
+.group-title { margin: 30px 2px 2px; font-size: 19px; font-weight: 800; letter-spacing: 0.08em; display: flex; align-items: center; gap: 10px;}
+.group-title::after { content: ""; flex: 1; height: 1px; background: var(--line);}
 </style>
 </head>
 <body>
@@ -286,7 +294,7 @@ details.sample { margin-left: 16px; margin-right: 16px;}
 <p>本页可由老师本人直接使用，当场生成成稿，不用再转交他人代做：</p>
 <ol>
 <li><strong>首次使用先设置密钥：</strong>在上方「服务密钥设置」中填入向园所管理员索取的密钥并保存；</li>
-<li><strong>选择功能填表：</strong>在下方五项功能中选择所需一项，按表单逐项填写完整；</li>
+<li><strong>选择功能填表：</strong>在下方各项功能中选择所需一项（目录可快速跳转），按表单逐项填写完整；</li>
 <li><strong>点击「生成成稿」：</strong>稍等十几秒，成稿会直接出现在表单下方；</li>
 <li><strong>检查后使用：</strong>认真核对时间、地点、姓名、电话等关键信息，修改无误后点「一键复制」，粘贴到微信、文档或打印使用。</li>
 </ol>
@@ -294,63 +302,19 @@ details.sample { margin-left: 16px; margin-right: 16px;}
 </section>
 
 <!-- ① 家长通知 -->
-<section class="feature f-blue" id="f-notice">
-<div class="feature-head">
-<span class="no">功能一</span>
-<h2>家长通知</h2>
-<p>适用于家长会、放假安排、园内活动、缴费等各类正式通知，称呼、落款齐全，可直接转发家长群或打印张贴。</p>
-</div>
-<form data-form="notice" novalidate>
-<div class="field">
-<label class="lbl" for="n-org">园所名称 <span class="req">*</span></label>
-<input type="text" id="n-org" name="园所名称" placeholder="如：阳光幼儿园" required />
-</div>
-<div class="field">
-<label class="lbl" for="n-type">通知类型 <span class="req">*</span></label>
-<select id="n-type" name="通知类型" required>
-<option value="">请选择</option>
-<option>家长会</option>
-<option>放假安排</option>
-<option>园内活动</option>
-<option>缴费通知</option>
-<option>其他</option>
-</select>
-</div>
-<div class="field">
-<label class="lbl" for="n-key">关键事项 <span class="req">*</span><span class="hint">时间、地点、需携带物品、注意事项等，写清即可</span></label>
-<textarea id="n-key" name="关键事项" placeholder="如：本周五下午3:00在多功能厅召开大班幼小衔接家长会，请提前10分钟到场，带好笔记本；幼儿由本班教师统一照看。" required></textarea>
-</div>
-<div class="field">
-<label class="lbl" for="n-date">落款日期 <span class="req">*</span></label>
-<input type="date" id="n-date" name="落款日期" required />
-</div>
-<p class="err" role="alert"></p>
-<button type="submit" class="gen-btn">生成成稿</button>
-</form>
-<div class="result" aria-live="polite">
-<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
-<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
-<div class="draft-output"></div>
-<div class="gen-err" role="alert"></div>
-<button type="button" class="copy-btn">一键复制成稿</button>
-<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
-</div>
-<details class="sample">
-<summary>查看示例成稿</summary>
-<div class="sample-body"><h3>关于召开大班幼小衔接家长会的通知</h3>
-各位大班家长：
-您好！为帮助孩子平稳过渡幼小衔接阶段，使家长全面了解本阶段的教育重点与入学准备要求，我园定于本周五下午 3:00 在园内多功能厅召开大班幼小衔接家长会。
-会议内容包括：幼小衔接阶段幼儿身心发展特点、入学准备要点、本学期教学安排及家园配合事项。会议期间，幼儿由本班教师统一组织活动、照看。
-请您提前 10 分钟到场，并带好笔记本以便记录。感谢您对我园工作的支持与配合！
-<div class="sign">阳光幼儿园
-2026 年 12 月 1 日</div></div>
-</details>
-</section>
+<nav class="toc" aria-label="功能目录">
+<div class="toc-row"><span class="toc-g">教学备课</span><a href="#f-lesson">教案</a><a href="#f-plan">教学计划</a><a href="#f-activity">活动方案</a><a href="#f-reflect">教学反思</a><a href="#f-env">环境创设</a><a href="#f-story">绘本故事</a></div>
+<div class="toc-row"><span class="toc-g">幼儿记录</span><a href="#f-observe">观察记录</a><a href="#f-comment">学期评语</a><a href="#f-growth">成长报告</a></div>
+<div class="toc-row"><span class="toc-g">家园共育</span><a href="#f-notice">家长通知</a><a href="#f-talk">沟通话术</a><a href="#f-meeting">家长会材料</a></div>
+<div class="toc-row"><span class="toc-g">园务宣传</span><a href="#f-speech">发言稿</a><a href="#f-host">主持词</a><a href="#f-admit">招生文案</a><a href="#f-poster">海报文案</a><a href="#f-moments">朋友圈文案</a></div>
+<div class="toc-row"><span class="toc-g">视频定制</span><a href="#f-video">视频定制</a></div>
+</nav>
 
-<!-- ② 教案 -->
+<div class="group-title">教学备课</div>
+
 <section class="feature f-mint" id="f-lesson">
 <div class="feature-head">
-<span class="no">功能二</span>
+<span class="no">功能一</span>
 <h2>教案</h2>
 <p>按幼儿园五大领域规范编写，含活动目标、活动准备、活动过程与活动延伸，可直接用于备课与教研存档。</p>
 </div>
@@ -428,10 +392,195 @@ details.sample { margin-left: 16px; margin-right: 16px;}
 </details>
 </section>
 
-<!-- ③ 绘本故事 -->
-<section class="feature f-sun" id="f-story">
+<section class="feature f-blue" id="f-plan">
+<div class="feature-head">
+<span class="no">功能二</span>
+<h2>教学计划</h2>
+<p>生成学期、月度、周教学计划，结构规范、重点突出，可直接用于园所教学管理与存档。</p>
+</div>
+<form data-form="plan" novalidate>
+<div class="field">
+<label class="lbl" for="pl-type">计划类型 <span class="req">*</span></label>
+<select id="pl-type" name="计划类型" required><option value="">请选择</option><option>学期计划</option><option>月度计划</option><option>周计划</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="pl-class">年龄班 <span class="req">*</span></label>
+<select id="pl-class" name="年龄班" required><option value="">请选择</option><option>小班</option><option>中班</option><option>大班</option><option>混龄班</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="pl-range">时间范围 <span class="req">*</span></label>
+<input type="text" id="pl-range" name="时间范围" placeholder="如：2027年春季学期／2027年3月／第6周（3月9日—13日）" required />
+</div>
+<div class="field">
+<label class="lbl" for="pl-theme">本期主题 <span class="req">*</span></label>
+<input type="text" id="pl-theme" name="本期主题" placeholder="如：春天的秘密／我爱我家" required />
+</div>
+<div class="field">
+<label class="lbl" for="pl-focus">本期重点 <span class="req">*</span><span class="hint">分条写，写清即可</span></label>
+<textarea id="pl-focus" name="本期重点" placeholder="如：培养幼儿观察自然的兴趣；加强户外体育锻炼；做好幼小衔接生活习惯培养" required></textarea>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>中班 2027 年 3 月月度教学计划（节选）</h3>
+主题：《春天的秘密》
+一、主题目标
+1. 观察春天的季节特征，认识常见的春季花草与小动物；
+2. 能用绘画、语言等多种方式表达对春天的发现；
+3. 萌发亲近自然、爱护花草的情感。
+二、领域安排（略）
+三、家园共育：请家长周末带幼儿到公园寻找春天，拍照记录，下周分享。</div>
+</details>
+</section>
+
+<section class="feature f-mint" id="f-activity">
 <div class="feature-head">
 <span class="no">功能三</span>
+<h2>活动方案</h2>
+<p>为主题活动、节日活动、亲子活动等撰写完整方案，含目标、流程、分工与安全提示，可直接组织实施。</p>
+</div>
+<form data-form="activity" novalidate>
+<div class="field">
+<label class="lbl" for="ac-type">活动类型 <span class="req">*</span></label>
+<select id="ac-type" name="活动类型" required><option value="">请选择</option><option>主题活动</option><option>节日活动</option><option>亲子活动</option><option>户外活动</option><option>开放日活动</option><option>其他活动</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="ac-name">活动名称 <span class="req">*</span></label>
+<input type="text" id="ac-name" name="活动名称" placeholder="如：中秋亲子灯笼会／大班毕业典礼" required />
+</div>
+<div class="field">
+<label class="lbl" for="ac-who">参加对象 <span class="req">*</span></label>
+<input type="text" id="ac-who" name="参加对象" placeholder="如：中班全体幼儿及家长，约 90 人" required />
+</div>
+<div class="field">
+<label class="lbl" for="ac-when">活动时间与地点 <span class="req">*</span></label>
+<input type="text" id="ac-when" name="活动时间地点" placeholder="如：9月28日上午9:00—11:00，园内操场" required />
+</div>
+<div class="field">
+<label class="lbl" for="ac-points">活动要点 <span class="req">*</span><span class="hint">有特别想法写这里</span></label>
+<textarea id="ac-points" name="活动要点" placeholder="想安排的环节、特色环节、需要突出的内容，写清即可" required></textarea>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>《中秋亲子灯笼会》活动方案（节选）</h3>
+一、活动目标：感受中秋传统节日氛围，增进亲子情感，体验合作制作的乐趣。
+二、活动准备：灯笼骨架材料包、LED 小灯、彩纸彩笔、月饼品尝区布置……
+三、活动流程：签到入场（8:40）→ 开场致辞 → 亲子制作灯笼 → 灯笼展示与点灯仪式 → 品月饼、猜灯谜 → 合影结束。
+四、安全提示：剪刀由家长保管使用；LED 灯电池仓须拧紧，防止幼儿误吞。</div>
+</details>
+</section>
+
+<section class="feature f-sun" id="f-reflect">
+<div class="feature-head">
+<span class="no">功能四</span>
+<h2>教学反思</h2>
+<p>活动结束后填写要点，生成规范的教学反思：亮点、不足与改进措施齐全，可直接用于教研记录。</p>
+</div>
+<form data-form="reflect" novalidate>
+<div class="field">
+<label class="lbl" for="rf-name">活动名称 <span class="req">*</span></label>
+<input type="text" id="rf-name" name="活动名称" placeholder="如：大班科学《沉与浮》" required />
+</div>
+<div class="field">
+<label class="lbl" for="rf-class">年龄班 <span class="req">*</span></label>
+<select id="rf-class" name="年龄班" required><option value="">请选择</option><option>小班</option><option>中班</option><option>大班</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="rf-kids">幼儿表现 <span class="req">*</span><span class="hint">写真实观察</span></label>
+<textarea id="rf-kids" name="幼儿表现" placeholder="活动中幼儿的参与情况、典型表现、有趣的发言等" required></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="rf-prob">发现的问题<span class="hint">没有可不填</span></label>
+<textarea id="rf-prob" name="发现的问题" placeholder="如：分组操作时等待时间过长；个别幼儿没有轮到发言"></textarea>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>大班科学《沉与浮》教学反思（节选）</h3>
+本次活动的亮点在于材料投放层次分明，幼儿在反复试误中自己发现了「有的东西浮、有的东西沉」，探究兴趣浓厚，记录表完成率达到九成。
+不足之处：一是分组操作时材料数量不足，个别组等待时间过长，秩序一度松散；二是分享环节时间被压缩，只有几名幼儿充分表达了自己的发现。
+改进措施：下次增加一组备用材料并设材料管理员角色；分享环节改用「先同伴互说、再集体分享」的方式，保证人人开口。</div>
+</details>
+</section>
+
+<section class="feature f-rose" id="f-env">
+<div class="feature-head">
+<span class="no">功能五</span>
+<h2>环境创设方案</h2>
+<p>生成主题墙、区角等环境创设方案，含设计意图、分区规划、材料清单与安全要求，可直接照单布置。</p>
+</div>
+<form data-form="env" novalidate>
+<div class="field">
+<label class="lbl" for="ev-area">创设区域 <span class="req">*</span></label>
+<select id="ev-area" name="创设区域" required><option value="">请选择</option><option>主题墙</option><option>阅读区</option><option>美工区</option><option>建构区</option><option>角色游戏区</option><option>自然角</option><option>班级整体环境</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="ev-theme">主题 <span class="req">*</span></label>
+<input type="text" id="ev-theme" name="主题" placeholder="如：秋天的果园／海底世界" required />
+</div>
+<div class="field">
+<label class="lbl" for="ev-class">年龄班 <span class="req">*</span></label>
+<select id="ev-class" name="年龄班" required><option value="">请选择</option><option>小班</option><option>中班</option><option>大班</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="ev-mat">可用材料与预算</label>
+<input type="text" id="ev-mat" name="可用材料与预算" placeholder="如：废旧纸箱、彩色卡纸较多，预算 200 元以内" />
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>中班主题墙《秋天的果园》创设方案（节选）</h3>
+设计意图：以幼儿亲历的采摘活动为主线，让主题墙成为幼儿学习过程的展示窗。
+分区规划：左侧「果园大发现」张贴幼儿采摘照片与写生画；中部「果子排排队」呈现按大小、颜色分类的操作材料；右侧「我会分享」记录幼儿的分享故事。
+材料清单：彩色卡纸、麻绳与小夹子、幼儿作品、仿真水果模型（略）。
+安全要求：张贴高度与幼儿视线平齐；小夹子选用大号木夹，避免尖锐物外露。</div>
+</details>
+</section>
+
+<section class="feature f-sun" id="f-story">
+<div class="feature-head">
+<span class="no">功能六</span>
 <h2>绘本故事</h2>
 <p>按适读年龄段定制原创小故事，语言生动、寓意温和，适合睡前阅读、课堂讲述与园内广播。</p>
 </div>
@@ -481,10 +630,449 @@ details.sample { margin-left: 16px; margin-right: 16px;}
 </details>
 </section>
 
-<!-- ④ 海报文案 -->
+<div class="group-title">幼儿记录</div>
+
+<section class="feature f-violet" id="f-observe">
+<div class="feature-head">
+<span class="no">功能七</span>
+<h2>观察记录</h2>
+<p>填写观察到的真实表现，生成规范的幼儿观察记录：实录、行为分析、支持策略与家园建议一应俱全。</p>
+</div>
+<form data-form="observe" novalidate>
+<div class="field">
+<label class="lbl" for="ob-name">幼儿称呼 <span class="req">*</span></label>
+<input type="text" id="ob-name" name="幼儿称呼" placeholder="如：小宇（小名即可）" required />
+</div>
+<div class="field">
+<label class="lbl" for="ob-class">年龄班 <span class="req">*</span></label>
+<select id="ob-class" name="年龄班" required><option value="">请选择</option><option>小班</option><option>中班</option><option>大班</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="ob-scene">观察场景 <span class="req">*</span></label>
+<input type="text" id="ob-scene" name="观察场景" placeholder="如：建构区自由游戏时／午餐环节" required />
+</div>
+<div class="field">
+<label class="lbl" for="ob-fact">观察到的表现 <span class="req">*</span></label>
+<textarea id="ob-fact" name="观察到的表现" placeholder="把孩子说了什么、做了什么按顺序写下来，越具体越好" required></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="ob-domain">侧重领域</label>
+<select id="ob-domain" name="侧重领域"><option value="">请选择</option><option>综合</option><option>健康</option><option>语言</option><option>社会</option><option>科学</option><option>艺术</option></select>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>幼儿观察记录（节选）</h3>
+观察实录：建构区中，小宇先取来长条积木平铺作「桥面」，又在两端各垒四块方积木作桥墩，中途桥面塌落两次，他没有放弃，第三次把桥墩间距缩短后成功……
+行为分析：小宇在建构中表现出较强的问题解决能力，能通过调整结构解决问题；与同伴协商较少，更多是独自操作。
+支持策略：下次提供桥梁图片供参考，并有意识地安排他与同伴合作完成一座「大桥」。
+家园建议：建议家长在家多陪孩子玩拼搭类游戏，肯定他的坚持与专注。</div>
+</details>
+</section>
+
+<section class="feature f-blue" id="f-comment">
+<div class="feature-head">
+<span class="no">功能八</span>
+<h2>学期评语</h2>
+<p>填写孩子特点与进步，生成温暖得体的学期评语，先肯定、再委婉提出希望，可直接誊入幼儿手册。</p>
+</div>
+<form data-form="comment" novalidate>
+<div class="field">
+<label class="lbl" for="cm-name">幼儿称呼 <span class="req">*</span></label>
+<input type="text" id="cm-name" name="幼儿称呼" placeholder="如：朵朵（小名即可）" required />
+</div>
+<div class="field">
+<label class="lbl" for="cm-class">年龄班 <span class="req">*</span></label>
+<select id="cm-class" name="年龄班" required><option value="">请选择</option><option>小班</option><option>中班</option><option>大班</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="cm-trait">性格特点 <span class="req">*</span></label>
+<input type="text" id="cm-trait" name="性格特点" placeholder="如：活泼开朗，爱唱歌跳舞，乐于帮助同伴" required />
+</div>
+<div class="field">
+<label class="lbl" for="cm-progress">本学期进步 <span class="req">*</span></label>
+<textarea id="cm-progress" name="本学期进步" placeholder="如：能自己穿脱衣服；进餐速度明显提高；敢于在集体面前发言" required></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="cm-hope">希望加强的方面<span class="hint">将委婉表达</span></label>
+<textarea id="cm-hope" name="希望加强的方面" placeholder="如：做事专注时间还不够长；整理玩具的习惯需继续培养"></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="cm-style">评语风格 <span class="req">*</span></label>
+<select id="cm-style" name="评语风格" required><option value="">请选择</option><option>温暖鼓励</option><option>规范正式</option></select>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>学期评语（示例）</h3>
+朵朵小朋友：你是一个活泼开朗的孩子，唱歌跳舞总是最积极，还常常主动帮助身边的小伙伴，老师和小朋友们都很喜欢你。这学期你的进步特别大：能自己穿脱衣服，进餐速度提高了，还敢站在小朋友面前大声发言，真了不起！如果做事时能再多一点耐心，把玩具整理好，那就更棒了。老师期待你下学期带来更多惊喜！</div>
+</details>
+</section>
+
+<section class="feature f-mint" id="f-growth">
+<div class="feature-head">
+<span class="no">功能九</span>
+<h2>成长报告</h2>
+<p>按阶段填写幼儿各方面表现，生成完整的幼儿成长报告文字，适用于成长手册与期末反馈。</p>
+</div>
+<form data-form="growth" novalidate>
+<div class="field">
+<label class="lbl" for="gr-name">幼儿称呼 <span class="req">*</span></label>
+<input type="text" id="gr-name" name="幼儿称呼" placeholder="如：阳阳（小名即可）" required />
+</div>
+<div class="field">
+<label class="lbl" for="gr-class">年龄班 <span class="req">*</span></label>
+<select id="gr-class" name="年龄班" required><option value="">请选择</option><option>小班</option><option>中班</option><option>大班</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="gr-stage">报告阶段 <span class="req">*</span></label>
+<select id="gr-stage" name="报告阶段" required><option value="">请选择</option><option>月度小结</option><option>学期中</option><option>学期末</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="gr-points">各方面表现要点 <span class="req">*</span></label>
+<textarea id="gr-points" name="各方面表现要点" placeholder="健康、语言、社会、科学、艺术及生活自理等方面，知道多少写多少，分条写更清楚" required></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="gr-story">在园趣事</label>
+<input type="text" id="gr-story" name="在园趣事" placeholder="如：运动会接力赛跑了第一棒，特别勇敢" />
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>幼儿成长报告（节选）</h3>
+阳阳小朋友本学期在园表现：
+健康与生活：户外活动积极，动作协调性好；能独立进餐、午睡安稳，生活自理能力较强。
+语言与社会：愿意倾听故事并复述主要情节；与同伴相处友好，冲突时能在老师引导下用语言解决。
+兴趣与探索：对建构与科学小实验兴趣浓厚……
+下阶段家园配合建议：在家延续阅读习惯，每晚亲子共读 15 分钟；鼓励孩子自己整理书包。</div>
+</details>
+</section>
+
+<div class="group-title">家园共育</div>
+
+<section class="feature f-blue" id="f-notice">
+<div class="feature-head">
+<span class="no">功能十</span>
+<h2>家长通知</h2>
+<p>适用于家长会、放假安排、园内活动、缴费等各类正式通知，称呼、落款齐全，可直接转发家长群或打印张贴。</p>
+</div>
+<form data-form="notice" novalidate>
+<div class="field">
+<label class="lbl" for="n-org">园所名称 <span class="req">*</span></label>
+<input type="text" id="n-org" name="园所名称" placeholder="如：阳光幼儿园" required />
+</div>
+<div class="field">
+<label class="lbl" for="n-type">通知类型 <span class="req">*</span></label>
+<select id="n-type" name="通知类型" required>
+<option value="">请选择</option>
+<option>家长会</option>
+<option>放假安排</option>
+<option>园内活动</option>
+<option>缴费通知</option>
+<option>其他</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="n-key">关键事项 <span class="req">*</span><span class="hint">时间、地点、需携带物品、注意事项等，写清即可</span></label>
+<textarea id="n-key" name="关键事项" placeholder="如：本周五下午3:00在多功能厅召开大班幼小衔接家长会，请提前10分钟到场，带好笔记本；幼儿由本班教师统一照看。" required></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="n-date">落款日期 <span class="req">*</span></label>
+<input type="date" id="n-date" name="落款日期" required />
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>关于召开大班幼小衔接家长会的通知</h3>
+各位大班家长：
+您好！为帮助孩子平稳过渡幼小衔接阶段，使家长全面了解本阶段的教育重点与入学准备要求，我园定于本周五下午 3:00 在园内多功能厅召开大班幼小衔接家长会。
+会议内容包括：幼小衔接阶段幼儿身心发展特点、入学准备要点、本学期教学安排及家园配合事项。会议期间，幼儿由本班教师统一组织活动、照看。
+请您提前 10 分钟到场，并带好笔记本以便记录。感谢您对我园工作的支持与配合！
+<div class="sign">阳光幼儿园
+2026 年 12 月 1 日</div></div>
+</details>
+</section>
+
+<section class="feature f-sun" id="f-talk">
+<div class="feature-head">
+<span class="no">功能十一</span>
+<h2>家园沟通话术</h2>
+<p>遇到不好开口的事，填写事情经过，生成可直接发送的微信沟通话术：先共情、再说明、给方案，完整版与简短版各一份。</p>
+</div>
+<form data-form="talk" novalidate>
+<div class="field">
+<label class="lbl" for="tk-scene">沟通情境 <span class="req">*</span></label>
+<select id="tk-scene" name="沟通情境" required><option value="">请选择</option><option>幼儿在园受伤安抚</option><option>请家长配合某事</option><option>幼儿行为问题沟通</option><option>费用缴纳提醒</option><option>家长意见回复</option><option>其他</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="tk-fact">事情经过 <span class="req">*</span></label>
+<textarea id="tk-fact" name="事情经过" placeholder="把事情的时间、经过、目前情况写清楚" required></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="tk-goal">希望达到的目的 <span class="req">*</span></label>
+<textarea id="tk-goal" name="希望达到的目的" placeholder="如：请家长理解并配合明早带孩子复查；希望家长在家配合练习系扣子" required></textarea>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>家园沟通话术（示例 · 完整版）</h3>
+阳阳妈妈您好，今天户外活动时，阳阳在追逐跑中不小心摔倒，膝盖有一处擦伤。我们第一时间用碘伏做了消毒处理，孩子情绪已经稳定，下午活动一切正常，这会儿正和小朋友一起搭积木呢。让您担心了，非常抱歉。放学时请您再留意一下伤口，今晚洗澡尽量避开；如果孩子说疼或者有红肿，随时和我联系。谢谢您的理解！
+（简短版略）</div>
+</details>
+</section>
+
+<section class="feature f-rose" id="f-meeting">
+<div class="feature-head">
+<span class="no">功能十二</span>
+<h2>家长会材料</h2>
+<p>生成家长会邀请函或班级家长会发言稿，内容按会议要点展开，正式得体，开会前直接可用。</p>
+</div>
+<form data-form="meeting" novalidate>
+<div class="field">
+<label class="lbl" for="mt-type">材料类型 <span class="req">*</span></label>
+<select id="mt-type" name="材料类型" required><option value="">请选择</option><option>家长会邀请函</option><option>家长会发言稿</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="mt-org">园所名称 <span class="req">*</span></label>
+<input type="text" id="mt-org" name="园所名称" placeholder="如：阳光幼儿园" required />
+</div>
+<div class="field">
+<label class="lbl" for="mt-class">班级 <span class="req">*</span></label>
+<input type="text" id="mt-class" name="班级" placeholder="如：中二班" required />
+</div>
+<div class="field">
+<label class="lbl" for="mt-when">时间与地点 <span class="req">*</span></label>
+<input type="text" id="mt-when" name="时间地点" placeholder="如：12月18日（周四）晚 6:30，本班教室" required />
+</div>
+<div class="field">
+<label class="lbl" for="mt-points">会议要点 <span class="req">*</span></label>
+<textarea id="mt-points" name="会议要点" placeholder="本次家长会要讲的内容，如：本学期幼儿发展情况、下学期安排、幼小衔接准备" required></textarea>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>家长会邀请函（示例）</h3>
+尊敬的中二班家长：
+您好！为使您全面了解孩子本学期在园的学习与生活情况，加强家园沟通，我班定于 12 月 18 日（周四）晚 6:30 在本班教室召开学期家长会。
+会议内容：本学期幼儿发展情况汇报、下阶段班级工作安排、幼小衔接准备答疑。
+请您提前 10 分钟到场签到，会议期间请将手机调至静音。期待与您相见！
+<div class="sign">阳光幼儿园 中二班
+2026 年 12 月 12 日</div></div>
+</details>
+</section>
+
+<div class="group-title">园务宣传</div>
+
+<section class="feature f-violet" id="f-speech">
+<div class="feature-head">
+<span class="no">功能十三</span>
+<h2>发言稿</h2>
+<p>为园长致辞、教师发言与家长会发言撰写讲话稿，得体庄重、贴合场合，按期望时长控制篇幅。</p>
+</div>
+<form data-form="speech" novalidate>
+<div class="field">
+<label class="lbl" for="sp-occ">场合 <span class="req">*</span></label>
+<select id="sp-occ" name="场合" required>
+<option value="">请选择</option>
+<option>园长致辞</option>
+<option>教师发言</option>
+<option>家长会发言</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="sp-topic">主题 <span class="req">*</span></label>
+<input type="text" id="sp-topic" name="主题" placeholder="如：开学典礼致辞——欢迎小朋友回家" required />
+</div>
+<div class="field">
+<label class="lbl" for="sp-dur">期望时长 <span class="req">*</span></label>
+<select id="sp-dur" name="期望时长" required>
+<option value="">请选择</option>
+<option>3 分钟左右（约 700 字）</option>
+<option>5 分钟左右（约 1200 字）</option>
+<option>8 分钟左右（约 2000 字）</option>
+<option>10 分钟左右（约 2500 字）</option>
+</select>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>园长开学致辞（节选 · 约 3 分钟）</h3>
+尊敬的各位家长、亲爱的老师们、可爱的小朋友们：
+大家上午好！
+金秋送爽，丹桂飘香。在这个充满希望的季节里，我们迎来了新的学期，也迎来了许多新面孔——欢迎小班的小朋友加入阳光幼儿园这个温暖的大家庭！
+过去的一年里，孩子们在这里学会了自己吃饭、自己穿衣，学会了与同伴分享，学会了向老师问好。每一个小小的进步，都离不开老师们的辛勤付出，也离不开各位家长的信任与支持。
+新学期，我们将一如既往地把孩子的安全与健康放在首位，用爱心、耐心与责任心，陪伴孩子们度过快乐而有意义的童年时光。
+谢谢大家！</div>
+</details>
+</section>
+
+<section class="feature f-violet" id="f-host">
+<div class="feature-head">
+<span class="no">功能十四</span>
+<h2>主持词</h2>
+<p>填写活动环节，生成完整主持词：开场白、各环节串词与结束语齐全，主持人拿着就能上场。</p>
+</div>
+<form data-form="host" novalidate>
+<div class="field">
+<label class="lbl" for="ho-name">活动名称 <span class="req">*</span></label>
+<input type="text" id="ho-name" name="活动名称" placeholder="如：2027年元旦联欢会／大班毕业典礼" required />
+</div>
+<div class="field">
+<label class="lbl" for="ho-flow">活动环节 <span class="req">*</span><span class="hint">按顺序逐行填写</span></label>
+<textarea id="ho-flow" name="活动环节" placeholder="按顺序一行写一个环节，如：&#10;园长致辞&#10;小班舞蹈《小星星》&#10;亲子游戏&#10;颁奖合影" required></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="ho-who">主持人身份 <span class="req">*</span></label>
+<select id="ho-who" name="主持人身份" required><option value="">请选择</option><option>教师主持</option><option>园长主持</option><option>师生共同主持</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="ho-style">风格 <span class="req">*</span></label>
+<select id="ho-style" name="风格" required><option value="">请选择</option><option>活泼亲切</option><option>庄重正式</option></select>
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>元旦联欢会主持词（节选）</h3>
+【开场白】尊敬的各位家长、亲爱的小朋友们：大家上午好！伴随着冬日里温暖的阳光，满怀着喜悦的心情，我们迎来了新的一年。今天，我们欢聚一堂，共同庆祝元旦佳节……
+【串词 · 舞蹈《小星星》】首先，请欣赏小班小朋友带来的舞蹈《小星星》，别看他们年龄小，跳起舞来可有模有样，让我们把掌声送给他们！
+【结束语】（略）</div>
+</details>
+</section>
+
+<section class="feature f-blue" id="f-admit">
+<div class="feature-head">
+<span class="no">功能十五</span>
+<h2>招生文案</h2>
+<p>生成招生简章、开放日邀请函或朋友圈招生短文，卖点突出、信息完整，用于招生季各类宣传渠道。</p>
+</div>
+<form data-form="admit" novalidate>
+<div class="field">
+<label class="lbl" for="ad-type">文案类型 <span class="req">*</span></label>
+<select id="ad-type" name="文案类型" required><option value="">请选择</option><option>招生简章</option><option>开放日邀请函</option><option>朋友圈招生短文</option></select>
+</div>
+<div class="field">
+<label class="lbl" for="ad-org">园所名称 <span class="req">*</span></label>
+<input type="text" id="ad-org" name="园所名称" placeholder="如：阳光幼儿园" required />
+</div>
+<div class="field">
+<label class="lbl" for="ad-who">招生对象 <span class="req">*</span></label>
+<input type="text" id="ad-who" name="招生对象" placeholder="如：2—6岁幼儿，小班 30 名、中班插班 10 名" required />
+</div>
+<div class="field">
+<label class="lbl" for="ad-when">时间节点 <span class="req">*</span></label>
+<input type="text" id="ad-when" name="时间节点" placeholder="如：即日起报名，额满为止；开放日为 1 月 9 日上午" required />
+</div>
+<div class="field">
+<label class="lbl" for="ad-points">园所卖点 <span class="req">*</span><span class="hint">每行一项</span></label>
+<textarea id="ad-points" name="园所卖点" placeholder="最多三项，每行一项" required></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="ad-tel">联系电话 <span class="req">*</span></label>
+<input type="tel" id="ad-tel" name="联系电话" placeholder="如：0378-XXXXXXX" required />
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成成稿</button>
+</form>
+<div class="result" aria-live="polite">
+<p class="box-label">生成结果 <span class="label-note">请核对后再使用</span></p>
+<div class="loading-text" style="display:none;">正在生成，请稍候…</div>
+<div class="draft-output"></div>
+<div class="gen-err" role="alert"></div>
+<button type="button" class="copy-btn">一键复制成稿</button>
+<p class="result-tip">提示：如不满意，可修改表单内容后再次点击「生成成稿」重新生成。</p>
+</div>
+<details class="sample">
+<summary>查看示例成稿</summary>
+<div class="sample-body"><h3>开放日邀请函（示例 · 节选）</h3>
+亲爱的家长朋友：
+想知道孩子未来的幼儿园生活是什么样吗？阳光幼儿园将于 1 月 9 日（周六）上午 9:00 举办校园开放日，诚邀您带宝贝亲临体验：参观园所环境、观摩特色课程、品尝园内餐点，与园长面对面交流。
+名额有限，请提前电话预约：0378-XXXXXXX。期待与您和宝贝相见！</div>
+</details>
+</section>
+
 <section class="feature f-rose" id="f-poster">
 <div class="feature-head">
-<span class="no">功能四</span>
+<span class="no">功能十六</span>
 <h2>海报文案</h2>
 <p>为招生、开放日与节日活动撰写海报文字，主标题醒目、信息完整，可直接交付设计排版。</p>
 </div>
@@ -542,36 +1130,24 @@ details.sample { margin-left: 16px; margin-right: 16px;}
 </details>
 </section>
 
-<!-- ⑤ 发言稿 -->
-<section class="feature f-violet" id="f-speech">
+<section class="feature f-mint" id="f-moments">
 <div class="feature-head">
-<span class="no">功能五</span>
-<h2>发言稿</h2>
-<p>为园长致辞、教师发言与家长会发言撰写讲话稿，得体庄重、贴合场合，按期望时长控制篇幅。</p>
+<span class="no">功能十七</span>
+<h2>朋友圈文案</h2>
+<p>为园所微信朋友圈生成日常展示、节日节气与食育类短文案，一次出三条不同角度，挑一条即可发。</p>
 </div>
-<form data-form="speech" novalidate>
+<form data-form="moments" novalidate>
 <div class="field">
-<label class="lbl" for="sp-occ">场合 <span class="req">*</span></label>
-<select id="sp-occ" name="场合" required>
-<option value="">请选择</option>
-<option>园长致辞</option>
-<option>教师发言</option>
-<option>家长会发言</option>
-</select>
+<label class="lbl" for="mo-topic">主题场景 <span class="req">*</span></label>
+<input type="text" id="mo-topic" name="主题场景" placeholder="如：孩子们第一次自己包饺子／冬至食育活动／户外秋游" required />
 </div>
 <div class="field">
-<label class="lbl" for="sp-topic">主题 <span class="req">*</span></label>
-<input type="text" id="sp-topic" name="主题" placeholder="如：开学典礼致辞——欢迎小朋友回家" required />
+<label class="lbl" for="mo-org">园所名称</label>
+<input type="text" id="mo-org" name="园所名称" placeholder="如：阳光幼儿园" />
 </div>
 <div class="field">
-<label class="lbl" for="sp-dur">期望时长 <span class="req">*</span></label>
-<select id="sp-dur" name="期望时长" required>
-<option value="">请选择</option>
-<option>3 分钟左右（约 700 字）</option>
-<option>5 分钟左右（约 1200 字）</option>
-<option>8 分钟左右（约 2000 字）</option>
-<option>10 分钟左右（约 2500 字）</option>
-</select>
+<label class="lbl" for="mo-tone">语气 <span class="req">*</span></label>
+<select id="mo-tone" name="语气" required><option value="">请选择</option><option>温暖日常</option><option>正式宣传</option></select>
 </div>
 <p class="err" role="alert"></p>
 <button type="submit" class="gen-btn">生成成稿</button>
@@ -586,14 +1162,92 @@ details.sample { margin-left: 16px; margin-right: 16px;}
 </div>
 <details class="sample">
 <summary>查看示例成稿</summary>
-<div class="sample-body"><h3>园长开学致辞（节选 · 约 3 分钟）</h3>
-尊敬的各位家长、亲爱的老师们、可爱的小朋友们：
-大家上午好！
-金秋送爽，丹桂飘香。在这个充满希望的季节里，我们迎来了新的学期，也迎来了许多新面孔——欢迎小班的小朋友加入阳光幼儿园这个温暖的大家庭！
-过去的一年里，孩子们在这里学会了自己吃饭、自己穿衣，学会了与同伴分享，学会了向老师问好。每一个小小的进步，都离不开老师们的辛勤付出，也离不开各位家长的信任与支持。
-新学期，我们将一如既往地把孩子的安全与健康放在首位，用爱心、耐心与责任心，陪伴孩子们度过快乐而有意义的童年时光。
-谢谢大家！</div>
+<div class="sample-body"><h3>朋友圈文案（示例 · 三条选一）</h3>
+1. 今天的小厨房格外热闹——小手洗得干干净净，学着老师的样子包饺子。捏出的饺子有的像月亮，有的像小船，可味道都一样：是自己动手的香。
+2. 冬至食育课｜从认识食材到亲手包制，孩子们在烟火气里认识节气，也学会珍惜粮食。
+3. 最好的教育藏在生活里。一颗饺子，包住的是冬天的仪式感，也是孩子们慢慢长大的小手。</div>
 </details>
+</section>
+
+<div class="group-title">视频定制</div>
+
+<section class="feature f-sun" id="f-video">
+<div class="feature-head">
+<span class="no">定制</span>
+<h2>视频定制</h2>
+<p>招生宣传片、活动记录片等视频由专业团队定制制作，不在本页自动生成：在下方填写需求单并一键复制，通过微信发给我们，我们确认需求后单独报价，制作完成后交付成片。</p>
+</div>
+<form id="video-form" novalidate>
+<div class="field">
+<label class="lbl" for="v-org">园所名称 <span class="req">*</span></label>
+<input type="text" id="v-org" name="园所名称" placeholder="如：阳光幼儿园" required />
+</div>
+<div class="field">
+<label class="lbl" for="v-contact">联系人 <span class="req">*</span></label>
+<input type="text" id="v-contact" name="联系人" placeholder="如：王园长" required />
+</div>
+<div class="field">
+<label class="lbl" for="v-tel">联系电话／微信 <span class="req">*</span></label>
+<input type="text" id="v-tel" name="联系电话微信" placeholder="便于我们联系确认需求" required />
+</div>
+<div class="field">
+<label class="lbl" for="v-type">视频类型 <span class="req">*</span></label>
+<select id="v-type" name="视频类型" required>
+<option value="">请选择</option>
+<option>招生宣传片</option>
+<option>活动记录片</option>
+<option>课堂动画视频</option>
+<option>生日纪念片</option>
+<option>毕业纪念片</option>
+<option>其他</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="v-dur">期望时长 <span class="req">*</span></label>
+<select id="v-dur" name="期望时长" required>
+<option value="">请选择</option>
+<option>30 秒以内</option>
+<option>30—60 秒</option>
+<option>1—3 分钟</option>
+<option>3 分钟以上</option>
+<option>请顾问建议</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="v-orient">画面方向 <span class="req">*</span></label>
+<select id="v-orient" name="画面方向" required>
+<option value="">请选择</option>
+<option>竖屏（发抖音、朋友圈）</option>
+<option>横屏（电视、投影播放）</option>
+<option>两种都要</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="v-need">内容需求 <span class="req">*</span><span class="hint">想展示什么、给谁看、希望观众看完有什么行动，写清即可</span></label>
+<textarea id="v-need" name="内容需求" placeholder="如：春季招生用，重点展示户外场地、食堂和孩子们的笑脸，最后引导家长预约参观。" required></textarea>
+</div>
+<div class="field">
+<label class="lbl" for="v-mat">自有素材情况 <span class="req">*</span></label>
+<select id="v-mat" name="自有素材" required>
+<option value="">请选择</option>
+<option>有照片／视频素材，可提供</option>
+<option>没有素材，需要全程制作</option>
+<option>有一部分素材，其余请补拍设计</option>
+</select>
+</div>
+<div class="field">
+<label class="lbl" for="v-date">期望交付日期</label>
+<input type="date" id="v-date" name="期望交付日期" />
+</div>
+<p class="err" role="alert"></p>
+<button type="submit" class="gen-btn">生成需求单</button>
+</form>
+<div class="result" id="video-result" aria-live="polite">
+<p class="box-label">视频定制需求单 <span class="label-note">复制后微信发给我们</span></p>
+<div class="draft-output" id="video-output"></div>
+<button type="button" class="copy-btn" id="video-copy">一键复制需求单</button>
+<p class="result-tip">流程：复制需求单 → 微信发给我们 → 我们确认需求并报价 → 确认后制作 → 交付成片。视频为定制代做，按需求单独报价。</p>
+</div>
 </section>
 
 <footer>
@@ -736,6 +1390,108 @@ return "请撰写一套完整的幼儿园，可直接交付设计排版。\n" +
 "活动信息：原样写清时间地点；\n" +
 "报名方式：写明咨询/报名电话为所填联系电话，并有一句邀请语。\n" +
 "全文热情、明亮、可信，不用“获客”等营销黑话。";
+}
+if (kind === "plan") {
+return "请撰写一份规范完整的幼儿园" + "教学计划，计划类型为" + m["计划类型"] + "。\n" +
+"年龄班：" + m["年龄班"] + "\n" +
+"时间范围：" + m["时间范围"] + "\n" +
+"本期主题：" + m["本期主题"] + "\n" +
+"本期重点：" + m["本期重点"] + "\n\n" +
+"结构要求：1）标题含年龄班、时间范围与计划类型；2）本期目标：结合主题与本期重点，分领域或分条写清；3）内容安排：学期计划按月分解、月度计划按周分解、周计划按日分解（集体活动、区域活动、户外活动、生活活动）；4）家园共育：写明需要家长配合的事项；5）注意事项与评价方式。内容具体可执行，符合《3-6岁儿童学习与发展指南》与该年龄班发展水平，不得编造本期重点里没有的硬性指标。";
+}
+if (kind === "activity") {
+return "请撰写一份完整可执行的幼儿园" + "活动方案。\n" +
+"活动类型：" + m["活动类型"] + "\n" +
+"活动名称：" + m["活动名称"] + "\n" +
+"参加对象：" + m["参加对象"] + "\n" +
+"活动时间地点：" + m["活动时间地点"] + "\n" +
+"活动要点：" + m["活动要点"] + "\n\n" +
+"结构要求：1）活动目标；2）活动准备（场地、物料、人员分工）；3）活动流程：按时间顺序分环节写清每个环节的内容、主持或负责人员与时长；4）安全预案与注意事项；5）活动延伸或结束工作。流程须把活动要点中的环节全部安排进去，时间衔接合理；涉及幼儿安全之处写具体措施，不空泛。";
+}
+if (kind === "reflect") {
+return "请撰写一篇规范的幼儿园" + "教学反思。\n" +
+"活动名称：" + m["活动名称"] + "\n" +
+"年龄班：" + m["年龄班"] + "\n" +
+"幼儿表现：" + m["幼儿表现"] + "\n" +
+"发现的问题：" + (m["发现的问题"] || "（未填写，请结合幼儿表现合理分析活动中可能存在的不足，但不要编造具体事件）") + "\n\n" +
+"结构要求：1）活动亮点：结合幼儿表现，具体分析哪些做法有效、为什么有效；2）不足分析：结合发现的问题与幼儿表现，分析原因；3）改进措施：逐条对应不足，写明下次具体怎么做。语言专业、诚恳，有分析深度，不写空话套话，第一人称教师口吻。";
+}
+if (kind === "env") {
+return "请撰写一份幼儿园" + "环境创设方案。\n" +
+"创设区域：" + m["创设区域"] + "\n" +
+"主题：" + m["主题"] + "\n" +
+"年龄班：" + m["年龄班"] + "\n" +
+"可用材料与预算：" + (m["可用材料与预算"] || "（未填写，按常见低成本材料考虑）") + "\n\n" +
+"结构要求：1）设计意图：结合主题与该年龄班幼儿特点说明创设目的；2）分区规划：逐区写明布置内容、呈现方式与幼儿可参与互动的部分；3）材料清单：逐项列出，优先利用所填可用材料与废旧材料，控制预算；4）配色建议；5）安全要求：高度、边角、材料安全性等具体要求。方案要可直接照单布置。";
+}
+if (kind === "observe") {
+return "请撰写一份规范的幼儿" + "观察记录。\n" +
+"幼儿称呼：" + m["幼儿称呼"] + "\n" +
+"年龄班：" + m["年龄班"] + "\n" +
+"观察场景：" + m["观察场景"] + "\n" +
+"观察到的表现：" + m["观察到的表现"] + "\n" +
+"侧重领域：" + (m["侧重领域"] || "综合") + "\n\n" +
+"结构要求：1）观察实录：把所填表现按时间顺序整理成客观、具体的实录，只记录事实与原话，不加主观评价，不得编造所填内容里没有的情节；2）行为分析：结合《3-6岁儿童学习与发展指南》对应领域的发展目标，分析幼儿的发展水平与特点；3）支持策略：给教师 2-3 条可操作的支持办法；4）家园共育建议：给家长 1-2 条建议。";
+}
+if (kind === "comment") {
+return "请撰写一份幼儿园" + "学期评语。\n" +
+"幼儿称呼：" + m["幼儿称呼"] + "\n" +
+"年龄班：" + m["年龄班"] + "\n" +
+"性格特点：" + m["性格特点"] + "\n" +
+"本学期进步：" + m["本学期进步"] + "\n" +
+"希望加强的方面：" + (m["希望加强的方面"] || "（未填写，可结合年龄班特点给一条普适的成长小期待，委婉表达）") + "\n" +
+"评语风格：" + m["评语风格"] + "\n\n" +
+"要求：1）以第二人称亲切称呼幼儿开头；2）先写性格特点与优点，再写本学期具体进步，最后把希望加强的方面委婉表达为小期待，绝不出现批评、贴标签的措辞；3）全文 150-220 字，语言温暖具体，多用所填的真实事例，不空泛；4）风格按所选执行：温暖鼓励则亲切活泼，规范正式则端正简洁。";
+}
+if (kind === "growth") {
+return "请撰写一份完整的幼儿" + "成长报告。\n" +
+"幼儿称呼：" + m["幼儿称呼"] + "\n" +
+"年龄班：" + m["年龄班"] + "\n" +
+"报告阶段：" + m["报告阶段"] + "\n" +
+"各方面表现要点：" + m["各方面表现要点"] + "\n" +
+"在园趣事：" + (m["在园趣事"] || "（未填写）") + "\n\n" +
+"结构要求：1）分健康与生活自理、语言、社会交往、科学探索、艺术表现等维度逐项展开，所填要点涉及哪个维度写哪个，不得编造未提及维度的具体事例；2）如有在园趣事，自然融入对应维度；3）综合评价一段；4）下阶段家园配合建议 2-3 条。语言温暖、专业、具体，面向家长。";
+}
+if (kind === "talk") {
+return "请撰写一份可直接微信发送给家长的" + "家园沟通话术。\n" +
+"沟通情境：" + m["沟通情境"] + "\n" +
+"事情经过：" + m["事情经过"] + "\n" +
+"希望达到的目的：" + m["希望达到的目的"] + "\n\n" +
+"要求：1）先输出「完整版」：称呼家长得体；先共情或致谢，再如实说明事情经过（与所填一致，不夸大不隐瞒关键事实），然后给出已采取的处理或具体安排，最后自然落到希望家长配合或理解的目的上，结尾有致谢；语气真诚、稳妥，不推卸责任也不过度承诺；2）再输出「简短版」：同样的意思压缩到 100 字以内，适合快速沟通；3）两个版本之间用一行分隔线隔开并标注版本名。";
+}
+if (kind === "meeting") {
+var isInvite = m["材料类型"].indexOf("邀请函") >= 0;
+return "请撰写一份幼儿园" + m["材料类型"] + "。\n" +
+"园所名称：" + m["园所名称"] + "\n" +
+"班级：" + m["班级"] + "\n" +
+"时间地点：" + m["时间地点"] + "\n" +
+"会议要点：" + m["会议要点"] + "\n\n" +
+(isInvite?
+"结构要求：1）标题《家长会邀请函》；2）称呼“尊敬的" + m["班级"] + "家长：”；3）正文说明召开目的，并把会议要点逐项列为会议内容；4）写清时间地点（原样使用所填内容）、签到与手机静音等温馨提示；5）结尾邀请语；6）落款：园所名称与班级、日期（日期按时间地点中的会议日期提前三天推算并写明）。":
+"结构要求：1）标题含班级与家长会主题；2）称呼“各位家长：”并致谢到场；3）正文按会议要点逐项展开，每项先讲情况、再讲下阶段安排与需要家长配合之处；4）留出答疑环节的过渡语；5）结尾致谢。语言条理清楚、面向家长、亲切务实，篇幅 800-1200 字。");
+}
+if (kind === "host") {
+return "请撰写一份完整的活动" + "主持词。\n" +
+"活动名称：" + m["活动名称"] + "\n" +
+"活动环节（按顺序）：\n" + m["活动环节"] + "\n" +
+"主持人身份：" + m["主持人身份"] + "\n" +
+"风格：" + m["风格"] + "\n\n" +
+"结构要求：1）开场白：问候来宾与幼儿、点明活动主题与意义；2）串词：为所填每一个环节写一段承上启下的串词，逐一对应、不漏环节、不自创环节；3）结束语：总结活动、致谢家长与老师、送上祝福。每个部分标注【开场白】【串词 · 环节名】【结束语】。语言按所选风格：活泼亲切则多用互动与鼓励，庄重正式则端正得体。";
+}
+if (kind === "admit") {
+return "请撰写一份幼儿园" + "招生文案，文案类型为" + m["文案类型"] + "。\n" +
+"园所名称：" + m["园所名称"] + "\n" +
+"招生对象：" + m["招生对象"] + "\n" +
+"时间节点：" + m["时间节点"] + "\n" +
+"园所卖点：\n" + m["园所卖点"] + "\n" +
+"联系电话：" + m["联系电话"] + "\n\n" +
+"结构要求：按文案类型执行——招生简章：标题、园所简介、卖点逐条展开、招生对象与报名流程、时间节点、咨询电话，正式完整；开放日邀请函：邀请语开头，写清开放日流程亮点、时间节点、预约方式与电话，亲切有吸引力；朋友圈招生短文：150 字以内，口语化、有画面感，结尾带咨询电话，可配 1-2 个话题标签。所有类型都不得编造卖点里没有的数据，不用“获客”等营销黑话。";
+}
+if (kind === "moments") {
+return "请为幼儿园微信朋友圈撰写" + "3 条可直接发布的文案，主题场景为：" + m["主题场景"] + "。\n" +
+"园所名称：" + (m["园所名称"] || "（未填写，文案中不要出现具体园名）") + "\n" +
+"语气：" + m["语气"] + "\n\n" +
+"要求：1）三条文案角度各不相同：一条纪实叙事、一条知识科普或节气食育、一条情感共鸣；2）每条 60-130 字，标上序号；3）语言按所选语气：温暖日常则口语亲切、有生活气息，正式宣传则规范简洁；4）可少量使用贴合主题的表情符号（每条不超过 2 个）；5）每条结尾可附 1-2 个话题标签。内容积极正向，突出孩子在园的真实生活与成长，不夸大宣传。";
 }
 // speech
 return "请撰写一篇完整的。\n" +
@@ -916,6 +1672,74 @@ navigator.clipboard.writeText(text).then(done, fallback);
 });
 })(forms[f]);
 }
+})();
+</script>
+
+<script>
+(function () {
+var form = document.getElementById("video-form");
+if (!form) return;
+var result = document.getElementById("video-result");
+var output = document.getElementById("video-output");
+var copyBtn = document.getElementById("video-copy");
+var err = form.querySelector(".err");
+function fmtDate(v) {
+var p = v.split("-");
+if (p.length!== 3) return v;
+return p[0] + " 年 " + parseInt(p[1], 10) + " 月 " + parseInt(p[2], 10) + " 日";
+}
+form.addEventListener("submit", function (ev) {
+ev.preventDefault();
+var map = {}; var missing = [];
+var inputs = form.querySelectorAll("input, select, textarea");
+for (var i = 0; i < inputs.length; i++) {
+var el = inputs[i];
+var val = (el.value || "").trim();
+if (el.type === "date" && val) val = fmtDate(val);
+var name = el.getAttribute("name");
+if (el.required && !val) missing.push(name);
+map[name] = val;
+}
+if (missing.length) {
+err.textContent = "还有未填写的项目：" + missing.join("、") + "，请填写完整后再生成需求单。";
+err.classList.add("show");
+result.classList.remove("show");
+return;
+}
+err.classList.remove("show");
+var lines = [
+"【幼园智云 · 视频定制需求单】",
+"园所名称：" + map["园所名称"],
+"联系人：" + map["联系人"],
+"联系电话／微信：" + map["联系电话微信"],
+"视频类型：" + map["视频类型"],
+"期望时长：" + map["期望时长"],
+"画面方向：" + map["画面方向"],
+"内容需求：" + map["内容需求"],
+"自有素材：" + map["自有素材"]
+];
+if (map["期望交付日期"]) lines.push("期望交付日期：" + map["期望交付日期"]);
+lines.push("（请确认需求后报价，谢谢！）");
+output.textContent = lines.join("\n");
+result.classList.add("show");
+result.scrollIntoView({ behavior: "smooth", block: "center"});
+});
+copyBtn.addEventListener("click", function () {
+var text = output.textContent || "";
+if (!text) return;
+function done() { copyBtn.textContent = "已复制 ✓ 可粘贴使用"; copyBtn.classList.add("done");}
+function fallback() {
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); done();}
+catch (e) { copyBtn.textContent = "请长按上方需求单，全选后复制";}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, fallback);
+} else { fallback();}
+});
 })();
 </script>
 </body>
