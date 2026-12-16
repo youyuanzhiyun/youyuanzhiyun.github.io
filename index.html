@@ -1271,11 +1271,27 @@ function storageRemove() {
 try { localStorage.removeItem(STORAGE_KEY);} catch (e) {}
 }
 
-// 专属链接带入密钥：以 ?k=密钥 打开时自动保存，并立即抹除地址中的密钥
+// 清洗粘贴内容：去掉空格/换行/零宽字符；误粘整条链接或带文字时只取 sk- 开头那串
+function cleanKey(v) {
+var t = String(v || "").replace(/[\s\u200b-\u200d\ufeff]/g, "");
+var m = t.match(/sk-[A-Za-z0-9_-]+/);
+return m ? m[0] : t;
+}
+function keyFormatOk(k) { return /^sk-[A-Za-z0-9_-]{16,}$/.test(k); }
+// 向服务商验一把钥匙真假（只查模型列表，不生成、不花钱）：true=有效 false=无效 null=没验成（断网等）
+function verifyKey(k) {
+return fetch("https://api.deepseek.com/models", { headers: { "Authorization": "Bearer " + k } })
+.then(function (r) { if (r.status === 200) return true; if (r.status === 401 || r.status === 403) return false; return null; })
+.catch(function () { return null; });
+}
+
+// 专属链接带入密钥：以 ?k=密钥 打开时清洗+验格式后自动保存，并立即抹除地址中的密钥
+var linkKeyBad = false, linkKeyToVerify = "";
 try {
-var linkKey = new URLSearchParams(location.search).get("k");
-if (linkKey && linkKey.trim()) {
-storageSet(linkKey.trim());
+var linkKey = cleanKey(new URLSearchParams(location.search).get("k") || "");
+if (linkKey) {
+if (keyFormatOk(linkKey)) { storageSet(linkKey); linkKeyToVerify = linkKey; }
+else { linkKeyBad = true; }
 history.replaceState(null, "", location.pathname);
 }
 } catch (e) {}
@@ -1296,7 +1312,7 @@ keyMsg.className = "key-msg show " + (ok? "ok": "bad");
 function refreshKeyStatus() {
 var has =!!storageGet();
 if (has) {
-keyStatus.textContent = "已保存 ✓";
+var savedK = storageGet(); keyStatus.textContent = "已保存 ✓" + (savedK.length >= 4 ? "（尾号 " + savedK.slice(-4) + "）" : "");
 keyStatus.classList.add("saved");
 keyInput.placeholder = "已保存密钥，如需更换请粘贴新密钥后保存";
 } else {
@@ -1306,6 +1322,20 @@ keyInput.placeholder = "粘贴服务密钥（以 sk- 开头）";
 }
 }
 refreshKeyStatus();
+if (linkKeyBad) {
+showKeyMsg("专属链接里的密钥不完整（可能转发时被截断），没有保存成功。请联系园所管理员重新发送专属链接，或在上方手动粘贴完整密钥保存。", false);
+keyCard.classList.add("attention");
+} else if (linkKeyToVerify) {
+verifyKey(linkKeyToVerify).then(function (ok) {
+if (ok === false && storageGet() === linkKeyToVerify) {
+storageRemove(); refreshKeyStatus();
+showKeyMsg("专属链接里的密钥无效，已自动清除。请联系园所管理员重新发送，或在上方手动粘贴正确密钥保存。", false);
+keyCard.classList.add("attention");
+} else if (ok === true) {
+showKeyMsg("专属链接密钥已验证有效并保存，可以直接到下方生成成稿了。", true);
+}
+});
+}
 
 toggleBtn.addEventListener("click", function () {
 if (keyInput.type === "password") { keyInput.type = "text"; toggleBtn.textContent = "隐藏";}
@@ -1314,15 +1344,20 @@ keyInput.focus();
 });
 
 saveBtn.addEventListener("click", function () {
-var v = (keyInput.value || "").trim();
+var v = cleanKey(keyInput.value || "");
 if (!v) { showKeyMsg("请先粘贴密钥，再点保存。密钥请向园所管理员索取。", false); keyInput.focus(); return;}
-if (v.length < 10) { showKeyMsg("这串密钥看起来太短，可能粘贴不完整，请核对后重新粘贴保存。", false); return;}
-if (!storageSet(v)) { showKeyMsg("保存失败：当前浏览器不允许本地保存。请换用 Chrome 浏览器打开本页再试。", false); return;}
+if (!keyFormatOk(v)) { showKeyMsg("这串不像完整的服务密钥（应以 sk- 开头、长度足够）。可能粘贴时少了几位，请整串复制后重新粘贴，不要手抄。", false); return;}
+saveBtn.disabled = true; var oldLabel = saveBtn.textContent; saveBtn.textContent = "正在验证密钥…";
+verifyKey(v).then(function (ok) {
+saveBtn.disabled = false; saveBtn.textContent = oldLabel;
+if (ok === false) { showKeyMsg("密钥无效，没有保存。请核对是否复制完整、是不是最新一把；确认无误仍不行，请联系园所管理员更换密钥。", false); return;}
+if (!storageSet(v)) { showKeyMsg("保存失败：当前浏览器不允许本地保存。请换用浏览器打开本页再试。", false); return;}
 keyInput.value = "";
 keyInput.type = "password"; toggleBtn.textContent = "显示";
 refreshKeyStatus();
-showKeyMsg("已保存成功。现在可以到下方选择功能、填表生成成稿了。", true);
+showKeyMsg(ok === true ? "已验证有效并保存成功。现在可以到下方选择功能、填表生成成稿了。" : "已保存（当前网络没能当场验证）。如生成时报密钥无效，请重新粘贴保存。", true);
 keyCard.classList.remove("attention");
+});
 });
 
 clearBtn.addEventListener("click", function () {
